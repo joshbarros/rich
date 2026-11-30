@@ -116,6 +116,11 @@ def test_split_text(text: str, offset: int, left: str, right: str) -> None:
     assert split_text(text, offset) == (left, right)
 
 
+def test_split_text_past_end() -> None:
+    assert split_text("\U0001F44D", 3) == ("\U0001F44D", "")
+    assert split_text("\u200D", 1) == ("\u200D", "")
+
+
 def test_chop_cells():
     """Simple example of splitting cells into lines of width 3."""
     text = "abcdefghijk"
